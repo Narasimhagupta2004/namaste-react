@@ -7,6 +7,11 @@ const BodyLayout = () => {
 
   const [resApiList, setResApiList] = useState([]);
 
+  const ratingFunction = () => {
+    const topRating = resApiList.filter((res) => res.info.avgRating > 4);
+    setResApiList(topRating);
+  };
+
   const fetchApiData = async () => {
     try {
       const apiData = await fetch(SWIGGY_API);
@@ -26,7 +31,9 @@ const BodyLayout = () => {
   },[])
   return (
     <div className="body">
-      <div className="search">Search</div>
+      <div className="rating">
+        <button onClick={()=>ratingFunction()}>Sort By Rating</button>
+      </div>
       <div className="res-container">
         {resApiList.map((restaurant) => (
           <RestaurantCard key={restaurant.info.id} resData={restaurant} />
