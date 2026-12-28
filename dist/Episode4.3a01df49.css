@@ -84,4 +84,71 @@
   font-size: 14px;
   font-weight: 700;
 }
+
+.filters {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  max-width: 1320px;
+  margin: 24px auto 0;
+  padding: 0 12px;
+  font: 15px system-ui, sans-serif;
+  display: flex;
+}
+
+.filters button {
+  color: #137546;
+  min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid #137546;
+  border-radius: 12px;
+  padding: 0 18px;
+  font-weight: 600;
+}
+
+.filters > button:hover {
+  background: #ecf8f1;
+}
+
+.filters #search {
+  width: min(100%, 440px);
+  display: flex;
+}
+
+.filters #search input {
+  color: #222632;
+  border: 1px solid #b9c1ca;
+  border-right: 0;
+  border-radius: 12px 0 0 12px;
+  flex: 1;
+  min-width: 0;
+  padding: 0 14px;
+  font: 16px system-ui, sans-serif;
+}
+
+.filters #search button {
+  color: #fff;
+  text-transform: capitalize;
+  background: #137546;
+  border-radius: 0 12px 12px 0;
+}
+
+.filters #search button:hover {
+  background: #0d5935;
+}
+
+.filters :focus-visible {
+  outline-offset: 2px;
+  outline: 3px solid #235fc7;
+  position: relative;
+}
+
+@media (width <= 660px) {
+  .filters > button, .filters #search {
+    width: 100%;
+  }
+}
 /*# sourceMappingURL=Episode4.3a01df49.css.map */
