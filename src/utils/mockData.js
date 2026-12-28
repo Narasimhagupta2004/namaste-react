@@ -1,38 +1,3 @@
-import React from "react";
-import ReactDom from "react-dom/client";
-
-// const heading = React.createElement("h1", { id: "heading" }, "Hello world from react");
-
-//JSX - HTML like sentence , it is a conventional way to write html and js together
-// browser can't jsx - so by using babel(transpiler) it will convert js
-//JSX - react element - JS Object
-
-const heading = <h1>Hello world from JSX</h1>;
-
-//what is functional component?
-// It is javascript function which returns jsx element.
-
-const HeaderLayout = () => {
-  return (
-    <div className="header">
-      <div className="logo-container">
-        <img
-          className="logo"
-          src="https://www.shutterstock.com/image-photo/gourmet-hamburger-melted-cheese-lettuce-260nw-2744948575.jpg"
-        />
-      </div>
-      <div className="nav-items">
-        <ul>
-          <li>Home</li>
-          <li>About Us</li>
-          <li>Contact Us</li>
-          <li>Cart</li>
-        </ul>
-      </div>
-    </div>
-  );
-};
-
 const resList = {
   data: [
     {
@@ -105,36 +70,5 @@ const resList = {
   ],
 };
 
-const RestaurantCard = ({ resData }) => {
-  const { image, cusine, resName } = resData;
-  return (
-    <div className="res-card">
-      <img className="res-logo" alt="resl-log" src={image} />
-      <h3>{resName}</h3>
-      <h4>{cusine}</h4>
-    </div>
-  );
-};
-const BodyLayout = () => {
-  return (
-    <div className="body">
-      <div className="search">Search</div>
-      <div className="res-container">
-        {resList.data.map((restaurant) => (
-          <RestaurantCard key={restaurant.id} resData={restaurant} />
-        ))}
-      </div>
-    </div>
-  );
-};
 
-const AppLayout = () => {
-  return (
-    <div className="app">
-      <HeaderLayout />
-      <BodyLayout />
-    </div>
-  );
-};
-const root = ReactDom.createRoot(document.getElementById("root"));
-root.render(<AppLayout />);
+export default resList
