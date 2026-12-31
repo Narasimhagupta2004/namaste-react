@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start":"parcel index.html"
+    "start": "parcel index.html"
   },
   "author": "gupta",
   "license": "ISC",
@@ -11,7 +11,8 @@
   "dependencies": {
     "parcel": "^2.16.4",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
   },
   "overrides": {
     "@lezer/lr": "1.4.2"
