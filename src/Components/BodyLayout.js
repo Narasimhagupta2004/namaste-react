@@ -2,6 +2,7 @@ import RestaurantCard from "./RestaurantCard";
 import resList from "../utils/mockData";
 import { useState, useEffect } from "react";
 import { SWIGGY_API } from "../utils/constants";
+import useOnlineStatus from "../utils/useOnlineStatus";
 
 const BodyLayout = () => {
   const [resApiList, setResApiList] = useState([]);
@@ -26,9 +27,11 @@ const BodyLayout = () => {
       const apiData = await fetch(SWIGGY_API);
       const resJson = await apiData.json();
       console.log(resJson);
-      setResApiList(
-        resJson.data.cards[2].card.card.gridElements.infoWithStyle.restaurants,
-      );
+      const restaurants =
+        resJson.data.cards[2].card.card.gridElements.infoWithStyle.restaurants;
+
+      setResApiList(restaurants);
+      setSearchList(restaurants);
       console.log(
         resJson.data.cards[2].card.card.gridElements.infoWithStyle.restaurants,
       );
@@ -40,6 +43,16 @@ const BodyLayout = () => {
   useEffect(() => {
     fetchApiData();
   }, []);
+
+  const onlineStatus = useOnlineStatus();
+
+  if (onlineStatus === false) {
+    return (
+      <div>
+        <h1>Something has fishhy please check your connection</h1>
+      </div>
+    )
+  }
   return (
     <div className="body">
       <div className="filters">
