@@ -12,7 +12,7 @@
     "parcel": "^2.16.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.8"
+    "react-router-dom": "^6.30.6"
   },
   "overrides": {
     "@lezer/lr": "1.4.2"

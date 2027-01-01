@@ -3,7 +3,8 @@ import ReactDom from "react-dom/client";
 import HeaderLayout from "./Components/HeaderLayout";
 import BodyLayout from "./Components/BodyLayout";
 import About from "./Components/About";
-import { BrowserRouter, Routes, Route } from 'react-router';
+import RestaurantMenu from "./Components/RestaurantMenu";
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 // const heading = React.createElement("h1", { id: "heading" }, "Hello world from react");
 
 //JSX - HTML like sentence , it is a conventional way to write html and js together
@@ -37,6 +38,7 @@ const App = () => {
         <Routes>
           <Route path="/" element={<BodyLayout />} />
           <Route path="/about" element={<About />} />
+          <Route path="/restaurant/:id" element={<RestaurantMenu/>} />
         </Routes>
       </BrowserRouter>
     </div>
